@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: postgresql_queue
+    volumes:
+      - postgresql_queue_data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_PASSWORD=postgres
+
+volumes:
+  postgresql_queue_data:
